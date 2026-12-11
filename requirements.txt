@@ -1,0 +1,10 @@
+streamlit
+python-dotenv
+pymupdf
+pdfplumber
+qdrant-client[fastembed]
+google-genai
+langgraph
+pydantic
+flashrank
+langfuse
