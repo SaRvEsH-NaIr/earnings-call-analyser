@@ -1,0 +1,141 @@
+{
+  "total_gold": 21,
+  "matched": 21,
+  "correct": 17,
+  "accuracy": 0.8095238095238095,
+  "confusion": {
+    "Met": {
+      "Met": 4,
+      "Exceeded": 0,
+      "Missed": 0,
+      "Pending": 1,
+      "Cant_verify": 0
+    },
+    "Exceeded": {
+      "Met": 0,
+      "Exceeded": 0,
+      "Missed": 0,
+      "Pending": 3,
+      "Cant_verify": 0
+    },
+    "Missed": {
+      "Met": 0,
+      "Exceeded": 0,
+      "Missed": 0,
+      "Pending": 0,
+      "Cant_verify": 0
+    },
+    "Pending": {
+      "Met": 0,
+      "Exceeded": 0,
+      "Missed": 0,
+      "Pending": 8,
+      "Cant_verify": 0
+    },
+    "Cant_verify": {
+      "Met": 0,
+      "Exceeded": 0,
+      "Missed": 0,
+      "Pending": 0,
+      "Cant_verify": 5
+    }
+  },
+  "mismatches": [
+    {
+      "chunk_id": "infosys_FY26_Q1_1",
+      "quote": "our guidance for growth for financial year 2026 is revised. From the earlier guidance of 0% to 3%, now it is 1% to 3% growth in constant currency terms.",
+      "claim": {
+        "company": "infosys",
+        "call_quarter": "FY26_Q1",
+        "metric": "revenue_growth_cc_yoy",
+        "comparison": "range",
+        "low": 1.0,
+        "high": 3.0,
+        "period": "FY26",
+        "period_type": "full_year",
+        "basis": "unspecified",
+        "speaker": "Salil Parekh",
+        "page": 3
+      },
+      "expected_verdict": "Exceeded",
+      "checker_verdict": "Pending",
+      "expected_actual_value": 3.1,
+      "checker_actual_value": null,
+      "reason": "full-year result not yet filed",
+      "note": "FY26 3.1% is above the 1-3% range."
+    },
+    {
+      "chunk_id": "infosys_FY26_Q1_4",
+      "quote": "we have revised our FY26 revenue guidance to 1% to 3% in constant currency terms",
+      "claim": {
+        "company": "infosys",
+        "call_quarter": "FY26_Q1",
+        "metric": "revenue_growth_cc_yoy",
+        "comparison": "range",
+        "low": 1.0,
+        "high": 3.0,
+        "period": "FY26",
+        "period_type": "full_year",
+        "basis": "unspecified",
+        "speaker": "Jayesh Sanghrajka",
+        "page": 7
+      },
+      "expected_verdict": "Exceeded",
+      "checker_verdict": "Pending",
+      "expected_actual_value": 3.1,
+      "checker_actual_value": null,
+      "reason": "full-year result not yet filed",
+      "note": "FY26 3.1% is above the 1-3% range."
+    },
+    {
+      "chunk_id": "infosys_FY26_Q2_1",
+      "quote": "The new guidance is 2% to 3% growth in constant currency terms.",
+      "claim": {
+        "company": "infosys",
+        "call_quarter": "FY26_Q2",
+        "metric": "revenue_growth_cc_yoy",
+        "comparison": "range",
+        "low": 2.0,
+        "high": 3.0,
+        "period": "FY26",
+        "period_type": "full_year",
+        "basis": "unspecified",
+        "speaker": "Salil Parekh",
+        "page": 3
+      },
+      "expected_verdict": "Exceeded",
+      "checker_verdict": "Pending",
+      "expected_actual_value": 3.1,
+      "checker_actual_value": null,
+      "reason": "full-year result not yet filed",
+      "note": "FY26 3.1% is above the 2-3% range."
+    },
+    {
+      "chunk_id": "infosys_FY26_Q3_2",
+      "quote": "The new revenue growth guidance for this financial year is 3% to 3.5% growth in constant currency.",
+      "claim": {
+        "company": "infosys",
+        "call_quarter": "FY26_Q3",
+        "metric": "revenue_growth_cc_yoy",
+        "comparison": "range",
+        "low": 3.0,
+        "high": 3.5,
+        "period": "FY26",
+        "period_type": "full_year",
+        "basis": "unspecified",
+        "speaker": "Salil Parekh",
+        "page": 4
+      },
+      "expected_verdict": "Met",
+      "checker_verdict": "Pending",
+      "expected_actual_value": 3.1,
+      "checker_actual_value": null,
+      "reason": "full-year result not yet filed",
+      "note": "FY26 3.1% is within the 3-3.5% range."
+    }
+  ],
+  "missing_count": 0,
+  "extra_count": 0,
+  "missing": [],
+  "extra": []
+}

@@ -1,0 +1,16 @@
+{
+  "model": "gemini-3.5-flash-lite",
+  "chunks": 12,
+  "accuracy": {
+    "metric": 1.0,
+    "comparison": 1.0,
+    "low": 1.0,
+    "high": 1.0,
+    "period": 1.0,
+    "period_type": 1.0,
+    "basis": 1.0
+  },
+  "matched": 14,
+  "missed": 3,
+  "extra": 3
+}
