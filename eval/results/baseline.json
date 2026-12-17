@@ -1,0 +1,534 @@
+{
+  "total_questions": 10,
+  "precision_at_1": 0.5,
+  "mrr": 0.6833,
+  "hit_at_3": 0.9,
+  "all_quarters_matched": true,
+  "unindexed_quarter_empty": true,
+  "questions": [
+    {
+      "id": 1,
+      "company": "infosys",
+      "quarter": "FY26_Q1",
+      "category": "Guidance (CFO remarks)",
+      "question": "What is the operating margin guidance?",
+      "expected_pages": [
+        7
+      ],
+      "expected_speakers": [
+        "Jayesh Sanghrajka"
+      ],
+      "required_keywords": [
+        "20% to 22%",
+        "operating margin guidance"
+      ],
+      "first_match_rank": 3,
+      "hit_at_1": false,
+      "hit_at_3": true,
+      "reciprocal_rank": 0.3333,
+      "quarter_filter_ok": true,
+      "top_results": [
+        {
+          "id": "93d003c3-2896-5359-905d-405749c18cea",
+          "score": 0.5769,
+          "speaker": "Salil Parekh",
+          "speaker_role": "management",
+          "quarter": "FY26_Q1",
+          "page_start": 3,
+          "page_end": 4
+        },
+        {
+          "id": "7eeac533-1fa3-5903-a7c5-0b8a4574727b",
+          "score": 0.5714,
+          "speaker": "Sandeep Shah",
+          "speaker_role": "analyst",
+          "quarter": "FY26_Q1",
+          "page_start": 18,
+          "page_end": 18
+        },
+        {
+          "id": "9ea7cda3-1eba-584c-9b80-7a8723cbd148",
+          "score": 0.4762,
+          "speaker": "Jayesh Sanghrajka",
+          "speaker_role": "management",
+          "quarter": "FY26_Q1",
+          "page_start": 7,
+          "page_end": 7
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "company": "infosys",
+      "quarter": "FY26_Q1",
+      "category": "Causal / Margin decline",
+      "question": "Why did management say margins would fall?",
+      "expected_pages": [
+        5,
+        6
+      ],
+      "expected_speakers": [
+        "Jayesh Sanghrajka"
+      ],
+      "required_keywords": [
+        "headwinds",
+        "compensation"
+      ],
+      "first_match_rank": 2,
+      "hit_at_1": false,
+      "hit_at_3": true,
+      "reciprocal_rank": 0.5,
+      "quarter_filter_ok": true,
+      "top_results": [
+        {
+          "id": "7eeac533-1fa3-5903-a7c5-0b8a4574727b",
+          "score": 0.75,
+          "speaker": "Sandeep Shah",
+          "speaker_role": "analyst",
+          "quarter": "FY26_Q1",
+          "page_start": 18,
+          "page_end": 18
+        },
+        {
+          "id": "009a17d2-4899-5870-852c-71fd0e9ad2c3",
+          "score": 0.5,
+          "speaker": "Jayesh Sanghrajka",
+          "speaker_role": "management",
+          "quarter": "FY26_Q1",
+          "page_start": 5,
+          "page_end": 7
+        },
+        {
+          "id": "340d3359-131a-583f-80b8-0a800eed4b01",
+          "score": 0.375,
+          "speaker": "Jayesh Sanghrajka",
+          "speaker_role": "management",
+          "quarter": "FY26_Q1",
+          "page_start": 18,
+          "page_end": 19
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "company": "infosys",
+      "quarter": "FY26_Q1",
+      "category": "Paraphrased (dense semantic)",
+      "question": "Will profitability stay steady?",
+      "expected_pages": [
+        4,
+        5,
+        7,
+        16,
+        17,
+        18,
+        19
+      ],
+      "expected_speakers": [
+        "Jayesh Sanghrajka"
+      ],
+      "required_keywords": [
+        "operating margin"
+      ],
+      "first_match_rank": null,
+      "hit_at_1": false,
+      "hit_at_3": false,
+      "reciprocal_rank": 0.0,
+      "quarter_filter_ok": true,
+      "top_results": [
+        {
+          "id": "de96c676-33d6-5dd1-99f3-085548c3ce3b",
+          "score": 0.625,
+          "speaker": "Jayesh Sanghrajka",
+          "speaker_role": "management",
+          "quarter": "FY26_Q1",
+          "page_start": 8,
+          "page_end": 8
+        },
+        {
+          "id": "2c13e75d-461c-5334-a671-64ab091003d2",
+          "score": 0.5,
+          "speaker": "Kumar Rakesh",
+          "speaker_role": "analyst",
+          "quarter": "FY26_Q1",
+          "page_start": 11,
+          "page_end": 11
+        },
+        {
+          "id": "b61b92a4-26c5-5685-a1fb-91b05f77eee3",
+          "score": 0.3929,
+          "speaker": "Abhishek Kumar",
+          "speaker_role": "analyst",
+          "quarter": "FY26_Q1",
+          "page_start": 12,
+          "page_end": 12
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "company": "infosys",
+      "quarter": "FY26_Q1",
+      "category": "Large deals & FCF (no figures)",
+      "question": "What were the large deal signings and free cash flow?",
+      "expected_pages": [
+        3,
+        4,
+        5
+      ],
+      "expected_speakers": [
+        "Salil Parekh",
+        "Jayesh Sanghrajka"
+      ],
+      "required_keywords": [
+        "3.8 bn",
+        "884 mn"
+      ],
+      "first_match_rank": 2,
+      "hit_at_1": false,
+      "hit_at_3": true,
+      "reciprocal_rank": 0.5,
+      "quarter_filter_ok": true,
+      "top_results": [
+        {
+          "id": "a1eb2343-e750-5083-85ae-c7d85b4e516e",
+          "score": 0.8333,
+          "speaker": "Jayesh Sanghrajka",
+          "speaker_role": "management",
+          "quarter": "FY26_Q1",
+          "page_start": 17,
+          "page_end": 17
+        },
+        {
+          "id": "bc5af704-4220-5780-abb7-e6107b37472c",
+          "score": 0.6667,
+          "speaker": "Jayesh Sanghrajka",
+          "speaker_role": "management",
+          "quarter": "FY26_Q1",
+          "page_start": 4,
+          "page_end": 5
+        },
+        {
+          "id": "fd0c5d99-1f9f-5bda-ae76-0875f2b52b94",
+          "score": 0.4103,
+          "speaker": "Jayesh Sanghrajka",
+          "speaker_role": "management",
+          "quarter": "FY26_Q1",
+          "page_start": 14,
+          "page_end": 14
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "company": "infosys",
+      "quarter": "FY26_Q1",
+      "category": "Revenue guidance & quarter filter check",
+      "question": "What is the revised FY26 constant currency revenue guidance?",
+      "expected_pages": [
+        3,
+        4,
+        7
+      ],
+      "expected_speakers": [
+        "Salil Parekh",
+        "Jayesh Sanghrajka"
+      ],
+      "required_keywords": [
+        "1% to 3%",
+        "guidance"
+      ],
+      "first_match_rank": 1,
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "reciprocal_rank": 1.0,
+      "quarter_filter_ok": true,
+      "top_results": [
+        {
+          "id": "9ea7cda3-1eba-584c-9b80-7a8723cbd148",
+          "score": 1.0,
+          "speaker": "Jayesh Sanghrajka",
+          "speaker_role": "management",
+          "quarter": "FY26_Q1",
+          "page_start": 7,
+          "page_end": 7
+        },
+        {
+          "id": "93d003c3-2896-5359-905d-405749c18cea",
+          "score": 0.5833,
+          "speaker": "Salil Parekh",
+          "speaker_role": "management",
+          "quarter": "FY26_Q1",
+          "page_start": 3,
+          "page_end": 4
+        },
+        {
+          "id": "20aca8c0-eed4-5c74-a85f-986d0b88b065",
+          "score": 0.5333,
+          "speaker": "Ankur Rudra",
+          "speaker_role": "analyst",
+          "quarter": "FY26_Q1",
+          "page_start": 8,
+          "page_end": 8
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "company": "infosys",
+      "quarter": "FY26_Q1",
+      "category": "Headcount & attrition (no figures)",
+      "question": "What were total headcount and attrition at quarter end?",
+      "expected_pages": [
+        5,
+        6
+      ],
+      "expected_speakers": [
+        "Jayesh Sanghrajka"
+      ],
+      "required_keywords": [
+        "323,788",
+        "attrition"
+      ],
+      "first_match_rank": 2,
+      "hit_at_1": false,
+      "hit_at_3": true,
+      "reciprocal_rank": 0.5,
+      "quarter_filter_ok": true,
+      "top_results": [
+        {
+          "id": "4bb1ef1f-8ca6-589b-80ca-1a65a6454379",
+          "score": 0.8333,
+          "speaker": "Keith Bachman",
+          "speaker_role": "analyst",
+          "quarter": "FY26_Q1",
+          "page_start": 23,
+          "page_end": 23
+        },
+        {
+          "id": "009a17d2-4899-5870-852c-71fd0e9ad2c3",
+          "score": 0.6667,
+          "speaker": "Jayesh Sanghrajka",
+          "speaker_role": "management",
+          "quarter": "FY26_Q1",
+          "page_start": 5,
+          "page_end": 7
+        },
+        {
+          "id": "c22df054-d87a-57dc-8240-bfeb0629683b",
+          "score": 0.45,
+          "speaker": "Jayesh Sanghrajka",
+          "speaker_role": "management",
+          "quarter": "FY26_Q1",
+          "page_start": 24,
+          "page_end": 24
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "company": "infosys",
+      "quarter": "FY26_Q1",
+      "category": "Q&A topic (Wage hike)",
+      "question": "How is the wage hike phased out across the year?",
+      "expected_pages": [
+        16,
+        17
+      ],
+      "expected_speakers": [
+        "Jayesh Sanghrajka"
+      ],
+      "required_keywords": [
+        "wage hike",
+        "phased"
+      ],
+      "first_match_rank": 1,
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "reciprocal_rank": 1.0,
+      "quarter_filter_ok": true,
+      "top_results": [
+        {
+          "id": "045952d9-e344-5bca-bea8-1167309c7425",
+          "score": 1.0,
+          "speaker": "Jayesh Sanghrajka",
+          "speaker_role": "management",
+          "quarter": "FY26_Q1",
+          "page_start": 16,
+          "page_end": 17
+        },
+        {
+          "id": "ded28a9d-be70-5fbc-bbf7-229a1be99fb0",
+          "score": 0.6667,
+          "speaker": "Rishi Jhunjhunwala",
+          "speaker_role": "analyst",
+          "quarter": "FY26_Q1",
+          "page_start": 16,
+          "page_end": 16
+        },
+        {
+          "id": "264991db-1275-5b14-b068-69a9b3d4a829",
+          "score": 0.3269,
+          "speaker": "Jayesh Sanghrajka",
+          "speaker_role": "management",
+          "quarter": "FY26_Q1",
+          "page_start": 23,
+          "page_end": 23
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "company": "asian_paints",
+      "quarter": "FY26_Q1",
+      "category": "Decor volume growth (no figures)",
+      "question": "How much did decorative paint volumes grow in India?",
+      "expected_pages": [
+        3
+      ],
+      "expected_speakers": [
+        "Amit Syngle"
+      ],
+      "required_keywords": [
+        "3.9%",
+        "volume growth"
+      ],
+      "first_match_rank": 1,
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "reciprocal_rank": 1.0,
+      "quarter_filter_ok": true,
+      "top_results": [
+        {
+          "id": "147bfa4d-9dfc-51a4-be70-6535245741f6",
+          "score": 1.0,
+          "speaker": "Amit Syngle",
+          "speaker_role": "management",
+          "quarter": "FY26_Q1",
+          "page_start": 2,
+          "page_end": 4
+        },
+        {
+          "id": "ceb6128d-3290-5b3e-bc95-f9934f0b2739",
+          "score": 0.4242,
+          "speaker": "Amit Syngle",
+          "speaker_role": "management",
+          "quarter": "FY26_Q1",
+          "page_start": 15,
+          "page_end": 17
+        },
+        {
+          "id": "9a00086e-698b-54e3-a089-0da69258a100",
+          "score": 0.4242,
+          "speaker": "Mihir Shah",
+          "speaker_role": "analyst",
+          "quarter": "FY26_Q1",
+          "page_start": 21,
+          "page_end": 21
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "company": "asian_paints",
+      "quarter": "FY26_Q1",
+      "category": "Cost impact (Anti-dumping duty)",
+      "question": "What is the impact of anti-dumping duty on TiO2 raw material cost?",
+      "expected_pages": [
+        23
+      ],
+      "expected_speakers": [
+        "Amit Syngle"
+      ],
+      "required_keywords": [
+        "anti-dumping",
+        "1.5% to 2.5%"
+      ],
+      "first_match_rank": 1,
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "reciprocal_rank": 1.0,
+      "quarter_filter_ok": true,
+      "top_results": [
+        {
+          "id": "3e201aeb-f15f-5c8f-ab1e-4385e5438a04",
+          "score": 1.0,
+          "speaker": "Amit Syngle",
+          "speaker_role": "management",
+          "quarter": "FY26_Q1",
+          "page_start": 23,
+          "page_end": 23
+        },
+        {
+          "id": "c3ba122b-81aa-51e0-93e3-53edab334b67",
+          "score": 0.5333,
+          "speaker": "Mihir Shah",
+          "speaker_role": "analyst",
+          "quarter": "FY26_Q1",
+          "page_start": 21,
+          "page_end": 21
+        },
+        {
+          "id": "a1c274d8-515b-5d55-9144-c7e4a39066c5",
+          "score": 0.5333,
+          "speaker": "Aditya Bhartiya",
+          "speaker_role": "analyst",
+          "quarter": "FY26_Q1",
+          "page_start": 23,
+          "page_end": 23
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "company": "asian_paints",
+      "quarter": "FY26_Q1",
+      "category": "Guidance (PBDIT margins)",
+      "question": "Are they keeping the 18 to 20% margin guidance?",
+      "expected_pages": [
+        24
+      ],
+      "expected_speakers": [
+        "Amit Syngle"
+      ],
+      "required_keywords": [
+        "18 to 20%",
+        "guidance"
+      ],
+      "first_match_rank": 1,
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "reciprocal_rank": 1.0,
+      "quarter_filter_ok": true,
+      "top_results": [
+        {
+          "id": "3ae203f6-9636-5630-8bb4-61b24c737ba0",
+          "score": 0.8333,
+          "speaker": "Amit Syngle",
+          "speaker_role": "management",
+          "quarter": "FY26_Q1",
+          "page_start": 24,
+          "page_end": 24
+        },
+        {
+          "id": "50b6ebe0-e357-5cc0-b78c-fbac28f14201",
+          "score": 0.8333,
+          "speaker": "Amit Purohit",
+          "speaker_role": "analyst",
+          "quarter": "FY26_Q1",
+          "page_start": 24,
+          "page_end": 24
+        },
+        {
+          "id": "b8e89d6d-1f0e-5618-840c-0a7f65915347",
+          "score": 0.3409,
+          "speaker": "Aditya Bhartiya",
+          "speaker_role": "analyst",
+          "quarter": "FY26_Q1",
+          "page_start": 23,
+          "page_end": 23
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "total_gold": 21,
+  "matched": 21,
+  "correct": 21,
+  "accuracy": 1.0,
+  "confusion": {
+    "Met": {
+      "Met": 5,
+      "Exceeded": 0,
+      "Missed": 0,
+      "Pending": 0,
+      "Cant_verify": 0
+    },
+    "Exceeded": {
+      "Met": 0,
+      "Exceeded": 3,
+      "Missed": 0,
+      "Pending": 0,
+      "Cant_verify": 0
+    },
+    "Missed": {
+      "Met": 0,
+      "Exceeded": 0,
+      "Missed": 0,
+      "Pending": 0,
+      "Cant_verify": 0
+    },
+    "Pending": {
+      "Met": 0,
+      "Exceeded": 0,
+      "Missed": 0,
+      "Pending": 8,
+      "Cant_verify": 0
+    },
+    "Cant_verify": {
+      "Met": 0,
+      "Exceeded": 0,
+      "Missed": 0,
+      "Pending": 0,
+      "Cant_verify": 5
+    }
+  },
+  "mismatches": [],
+  "missing_count": 0,
+  "extra_count": 0,
+  "missing": [],
+  "extra": []
+}

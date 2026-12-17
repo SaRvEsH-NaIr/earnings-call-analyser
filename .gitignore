@@ -1,5 +1,26 @@
-.venv/
+# Local configuration and Python tooling
 .env
+.env.*
+!.env.example
+.venv/
 __pycache__/
-data/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
 .streamlit/secrets.toml
+
+# Source documents, working databases and local experiments
+/data/*
+!/data/NOTES.md
+/db/
+/experiments/
+/backend/data/*
+!/backend/data/app.sqlite
+
+# Extraction scratch files and per-request logs
+/eval/backup_*/
+/eval/claims_llm_raw.jsonl
+/eval/no_claims.jsonl
+/eval/failed_chunks.jsonl
+/eval/results/*/responses.jsonl
+/eval/results/*/predictions.jsonl

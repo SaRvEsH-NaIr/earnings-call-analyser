@@ -1,0 +1,246 @@
+{
+  "baseline": {
+    "all": {
+      "strict": {
+        "exact": 7,
+        "complete": 6,
+        "precision": 0.5,
+        "recall": 0.4117647058823529,
+        "f1": 0.45161290322580644,
+        "accuracy": {
+          "metric": 1.0,
+          "comparison": 1.0,
+          "low": 1.0,
+          "high": 1.0,
+          "period": 0.8571428571428571,
+          "period_type": 0.8571428571428571,
+          "basis": 1.0
+        },
+        "matched": 7,
+        "missed": 10,
+        "extra": 7
+      },
+      "relaxed": {
+        "exact": 7,
+        "complete": 11,
+        "precision": 1.0,
+        "recall": 0.8235294117647058,
+        "f1": 0.9032258064516129,
+        "accuracy": {
+          "metric": 0.9285714285714286,
+          "comparison": 1.0,
+          "low": 1.0,
+          "high": 1.0,
+          "period": 0.9285714285714286,
+          "period_type": 0.9285714285714286,
+          "basis": 0.9285714285714286
+        },
+        "matched": 14,
+        "missed": 3,
+        "extra": 0
+      }
+    },
+    "asian_paints": {
+      "strict": {
+        "exact": 1,
+        "complete": 0,
+        "precision": 0.25,
+        "recall": 0.14285714285714285,
+        "f1": 0.18181818181818182,
+        "accuracy": {
+          "metric": 1.0,
+          "comparison": 1.0,
+          "low": 1.0,
+          "high": 1.0,
+          "period": 0.0,
+          "period_type": 0.0,
+          "basis": 1.0
+        },
+        "matched": 1,
+        "missed": 6,
+        "extra": 3
+      },
+      "relaxed": {
+        "exact": 1,
+        "complete": 1,
+        "precision": 1.0,
+        "recall": 0.5714285714285714,
+        "f1": 0.7272727272727273,
+        "accuracy": {
+          "metric": 0.75,
+          "comparison": 1.0,
+          "low": 1.0,
+          "high": 1.0,
+          "period": 0.75,
+          "period_type": 0.75,
+          "basis": 0.75
+        },
+        "matched": 4,
+        "missed": 3,
+        "extra": 0
+      }
+    },
+    "infosys": {
+      "strict": {
+        "exact": 6,
+        "complete": 6,
+        "precision": 0.6,
+        "recall": 0.6,
+        "f1": 0.6,
+        "accuracy": {
+          "metric": 1.0,
+          "comparison": 1.0,
+          "low": 1.0,
+          "high": 1.0,
+          "period": 1.0,
+          "period_type": 1.0,
+          "basis": 1.0
+        },
+        "matched": 6,
+        "missed": 4,
+        "extra": 4
+      },
+      "relaxed": {
+        "exact": 6,
+        "complete": 10,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "accuracy": {
+          "metric": 1.0,
+          "comparison": 1.0,
+          "low": 1.0,
+          "high": 1.0,
+          "period": 1.0,
+          "period_type": 1.0,
+          "basis": 1.0
+        },
+        "matched": 10,
+        "missed": 0,
+        "extra": 0
+      }
+    }
+  },
+  "revised": {
+    "all": {
+      "strict": {
+        "exact": 14,
+        "complete": 14,
+        "precision": 0.8235294117647058,
+        "recall": 0.8235294117647058,
+        "f1": 0.8235294117647058,
+        "accuracy": {
+          "metric": 1.0,
+          "comparison": 1.0,
+          "low": 1.0,
+          "high": 1.0,
+          "period": 1.0,
+          "period_type": 1.0,
+          "basis": 1.0
+        },
+        "matched": 14,
+        "missed": 3,
+        "extra": 3
+      },
+      "relaxed": {
+        "exact": 14,
+        "complete": 17,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "accuracy": {
+          "metric": 1.0,
+          "comparison": 1.0,
+          "low": 1.0,
+          "high": 1.0,
+          "period": 1.0,
+          "period_type": 1.0,
+          "basis": 1.0
+        },
+        "matched": 17,
+        "missed": 0,
+        "extra": 0
+      }
+    },
+    "asian_paints": {
+      "strict": {
+        "exact": 6,
+        "complete": 6,
+        "precision": 0.8571428571428571,
+        "recall": 0.8571428571428571,
+        "f1": 0.8571428571428571,
+        "accuracy": {
+          "metric": 1.0,
+          "comparison": 1.0,
+          "low": 1.0,
+          "high": 1.0,
+          "period": 1.0,
+          "period_type": 1.0,
+          "basis": 1.0
+        },
+        "matched": 6,
+        "missed": 1,
+        "extra": 1
+      },
+      "relaxed": {
+        "exact": 6,
+        "complete": 7,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "accuracy": {
+          "metric": 1.0,
+          "comparison": 1.0,
+          "low": 1.0,
+          "high": 1.0,
+          "period": 1.0,
+          "period_type": 1.0,
+          "basis": 1.0
+        },
+        "matched": 7,
+        "missed": 0,
+        "extra": 0
+      }
+    },
+    "infosys": {
+      "strict": {
+        "exact": 8,
+        "complete": 8,
+        "precision": 0.8,
+        "recall": 0.8,
+        "f1": 0.8,
+        "accuracy": {
+          "metric": 1.0,
+          "comparison": 1.0,
+          "low": 1.0,
+          "high": 1.0,
+          "period": 1.0,
+          "period_type": 1.0,
+          "basis": 1.0
+        },
+        "matched": 8,
+        "missed": 2,
+        "extra": 2
+      },
+      "relaxed": {
+        "exact": 8,
+        "complete": 10,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "accuracy": {
+          "metric": 1.0,
+          "comparison": 1.0,
+          "low": 1.0,
+          "high": 1.0,
+          "period": 1.0,
+          "period_type": 1.0,
+          "basis": 1.0
+        },
+        "matched": 10,
+        "missed": 0,
+        "extra": 0
+      }
+    }
+  }
+}
