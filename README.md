@@ -1,25 +1,64 @@
-# CallScope | Earnings Call Analyser
+# CallScope
 
-[Open CallScope](https://callscope-earnings.onrender.com/) · [API health](https://callscope-earnings-api.onrender.com/api/health)
+**Did management deliver on its guidance?** CallScope pairs earnings-call quotes with the results for the period management promised. Each card shows the target, the reported figure and where to find both in the source documents.
 
-CallScope tracks guidance from Infosys and Asian Paints across six quarters each
-(FY26 Q1 through FY27 Q2). The bundled SQLite snapshot contains 41 statements,
-33 from Infosys and 8 from Asian Paints. The UI groups repeated promises within
-a call. Browsing claims and verdicts requires no model calls.
+[Open CallScope](https://callscope-earnings.onrender.com/) · [Architecture](#architecture) · [Evaluation](#evaluation) · [Run locally](#running-the-app)
 
-## How it works
+![CallScope showing Infosys FY26 guidance, actual results and an Iris answer with transcript citations](docs/images/callscope.png)
 
-The claim tracker displays public management guidance and the result for the promised
-period. A latest-quarter value is context only while an annual result is pending.
+## Follow a promise from call to results
+
+1. **Choose Infosys and Q1 FY26.** The tracker groups repeated guidance into one card. Expand **Also stated by** to see where another speaker made the same commitment.
+2. **Check the target period.** In the Q1 call, management gave guidance for the full financial year. CallScope compares it with FY26 results, even though the statement appears under Q1.
+3. **Trace the evidence.** The call and results page numbers on each card point to the underlying documents.
+
+| FY26 target from the Q1 call | Guidance | FY26 result | Verdict | Sources |
+| --- | ---: | ---: | --- | --- |
+| Year-over-year revenue growth in constant currency | 1–3% | 3.1% | **Exceeded** | Call p. 3 · Fact sheet p. 1 |
+| Operating margin | 20–22% | 20.3% | **Met** | Call p. 3 · Fact sheet p. 4 |
+
+**Ask Iris** what management said about operating margins. The cited answer in the screenshot gives a quarterly margin of **20.8%**. The card shows **20.3%** for the full year. The two figures answer different questions.
+
+## Architecture
+
+```mermaid
+flowchart TB
+    subgraph prep["Prepare the data offline"]
+        T[Transcript PDFs] --> C[Speaker turns with page numbers]
+        C --> G[Gemini claim extraction]
+        F[Fact sheets and results PDFs] --> D[Financial facts]
+        G --> V[Python verdict checker]
+        D --> V
+        V --> S[(Published SQLite snapshot)]
+        D --> S
+        C --> I[Transcript indexing]
+        I --> Q[(Qdrant)]
+    end
+    subgraph live["Serve the app on Render"]
+        UI[React dashboard] <-->|HTTP| API[FastAPI]
+        API -->|Browse claims| S
+        API -->|Ask Iris| R[BM25 passage ranking]
+        Q -->|Management excerpts for one call| R
+        R --> L[Gemini answer]
+        L -->|Answer and source references| API
+    end
+```
+
+### How the data moves
+
+- **Extract.** [PyMuPDF splits each transcript](ingest/chunker.py) into speaker turns. The [pipeline](pipeline/run_all.py) filters candidate management statements and caches Gemini responses, including those with no claims.
+- **Verify.** The [checker](checker/verdict.py) matches company, metric, target period and reporting basis. It applies inclusive thresholds and accounts for metrics where lower is better. A missing annual result stays **Pending**. The latest quarter provides context only. **Can’t verify** covers cases such as a missing target period.
+- **Publish.** The [exporter](pipeline/export_app.py) packages claims, facts and verdicts for the [read-only API](backend/main.py). The snapshot covers 12 calls from Q1 FY26 through Q2 FY27, with 33 Infosys statements and 8 Asian Paints statements. Browsing uses no model calls.
+- **Answer.** [Iris](retrieval/answer.py) retrieves management excerpts for the selected call, ranks passages with BM25 and asks Gemini to answer from the excerpts. The API maps source references back to transcript pages.
+
+## Coverage and review
+
+Coverage depends on the supported metrics and the guidance management discloses.
+An unreviewed extraction may misidentify the metric, target or period.
 Claims without hand review carry `reviewed: false` and display **Unreviewed**.
 The initial Infosys labels were manually supplied or reviewed. The seven assisted
 Asian Paints labels remain unreviewed. An explicit `reviewed` flag in the gold JSONL
 overrides that convention. Keep the gold set separate from newly extracted drafts.
-
-PyMuPDF splits transcripts by speaker. Gemini extracts structured guidance from
-candidate management statements. A Python checker compares targets with reported
-figures from financial PDFs. Coverage depends on the supported metrics and the
-guidance management discloses. Unreviewed extractions can contain mistakes.
 
 ## Running the app
 
@@ -51,7 +90,7 @@ Place each transcript.pdf alongside fact_sheet.pdf (Infosys) or results.pdf
 (Asian Paints) under `data/<company>/FYxx_Qn/`. See [metric notes](data/NOTES.md).
 Install the development dependencies and run `python -m facts.load` first.
 
-## One company per run
+### One company per run
 
 From the repo root, activate the Python 3.12 virtual environment, install
 `requirements-dev.txt`, and configure `GEMINI_API_KEY` and `GEMINI_MODEL` in
@@ -72,7 +111,7 @@ claims take precedence. Verdicts are upserted by chunk ID and quote hash.
 Changing transcripts or prompts requires a fresh checkpoint directory.
 This command does not embed transcripts, rebuild financial facts or deploy the app.
 
-## Public snapshot
+### Public snapshot
 
 ```powershell
 python -m pipeline.export_app
