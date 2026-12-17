@@ -135,10 +135,10 @@ function Header({
 }) {
   const qs = list.find((x) => x.company === company)?.quarters ?? [];
   return (
-    <header>
-      <div>
+    <header className="tracker-header">
+      <div className="call-title">
         <h1>Claim tracker</h1>
-        <p>
+        <p key={company + quarter}>
           {name(company)} <span>·</span> {period(quarter)} earnings call
         </p>
       </div>
@@ -339,6 +339,22 @@ function ClaimCard({ c }: { c: PromiseCard }) {
 }
 type Message = { text: string; mine?: boolean; sources?: Source[] };
 function ChatPanel({ company, quarter }: { company: string; quarter: string }) {
+  const [open, toggle] = useState(false);
+  const launcher = useRef<HTMLButtonElement>(null);
+  const question = useRef<HTMLInputElement>(null);
+  function close() {
+    toggle(false);
+    launcher.current?.focus({ preventScroll: true });
+  }
+  useEffect(() => {
+    if (!open) return;
+    question.current?.focus({ preventScroll: true });
+    function escape(e: KeyboardEvent) {
+      if (e.key === "Escape") close();
+    }
+    window.addEventListener("keydown", escape);
+    return () => window.removeEventListener("keydown", escape);
+  }, [open]);
   const [messages, update] = useState<Message[]>([]),
     [input, edit] = useState(""),
     [loading, set] = useState(false),
@@ -366,85 +382,116 @@ function ChatPanel({ company, quarter }: { company: string; quarter: string }) {
     }
   }
   return (
-    <section className="chat panel">
-      <div className="sky">
-        <Waves />
-        <div className="star">
-          <Sparkles size={35} />
-        </div>
-        <div>
-          <small>CALLSCOPE AI ANALYST</small>
-          <h2>Iris</h2>
-        </div>
-      </div>
-      <div className="conversation" ref={scroll} aria-live="polite">
-        <div className="intro">
-          I’m Iris, your earnings call analyst. Ask about guidance, results or
-          outlook for {name(company)}. I’ll cite the {period(quarter)}{" "}
-          transcript.
-        </div>
-        {!messages.length && (
-          <>
-            <h3>Explore this call</h3>
-            {[
-              company === "infosys"
-                ? "What is the revenue growth guidance?"
-                : "What is the outlook for demand?",
-              company === "infosys"
-                ? "What did management say about operating margins?"
-                : "What did management say about PBDIT margins?",
-              "What risks did management discuss?",
-            ].map((q) => (
-              <button key={q} className="suggest" onClick={() => send(q)}>
-                {q}
-                <ChevronRight size={18} />
-              </button>
-            ))}
-          </>
-        )}
-        {messages.map((m, i) => (
-          <div key={i} className={"message " + (m.mine ? "mine" : "")}>
-            <span>{m.mine ? <UserRound /> : <Sparkles />}</span>
-            <div>
-              {m.text}
-              {m.sources?.map((s, j) => (
-                <details key={j}>
-                  <summary>
-                    <FileText size={14} />
-                    {s.quarter.split("_")[1]} call, p.{s.page_start}
-                    {s.page_end !== s.page_start ? "–" + s.page_end : ""}
-                  </summary>
-                  <b>{s.speaker}</b>
-                  <p>{s.text}</p>
-                </details>
-              ))}
-            </div>
-          </div>
-        ))}
-        {loading && (
-          <p role="status">
-            {slow ? "Still checking the transcript…" : "Reading the call…"}
-          </p>
-        )}
-      </div>
-      <form
-        onSubmit={(e) => {
-          e.preventDefault();
-          send(input);
+    <>
+      <button
+        ref={launcher}
+        className="iris-launch"
+        aria-expanded={open}
+        aria-controls="iris-panel"
+        tabIndex={open ? -1 : 0}
+        onClick={() => toggle(true)}
+      >
+        <Sparkles size={23} /> Ask Iris
+      </button>
+      <section
+        id="iris-panel"
+        className="chat panel"
+        aria-label="Iris call analyst"
+        aria-hidden={!open}
+        ref={(node) => {
+          if (node) node.inert = !open;
         }}
       >
-        <input
-          aria-label="Ask Iris"
-          placeholder="Ask Iris about this call…"
-          maxLength={600}
-          value={input}
-          onChange={(e) => edit(e.target.value)}
-        />
-        <button aria-label="Send question" disabled={loading || !input.trim()}>
-          <Send size={21} />
-        </button>
-      </form>
-    </section>
+        <div className="sky">
+          <Waves />
+          <div className="star">
+            <Sparkles size={35} />
+          </div>
+          <div>
+            <small>CALLSCOPE AI ANALYST</small>
+            <h2>Iris</h2>
+          </div>
+          <button
+            className="minimize"
+            aria-label="Minimize Iris"
+            onClick={close}
+          >
+            <ChevronDown />
+          </button>
+        </div>
+        <div className="conversation" ref={scroll} aria-live="polite">
+          <div className="intro">
+            I’m Iris, your earnings call analyst. Ask about guidance, results or
+            outlook for {name(company)}. I’ll cite the {period(quarter)}{" "}
+            transcript.
+          </div>
+          {!messages.length && (
+            <>
+              <h3>Explore this call</h3>
+              {[
+                company === "infosys"
+                  ? "What is the revenue growth guidance?"
+                  : "What is the outlook for demand?",
+                company === "infosys"
+                  ? "What did management say about operating margins?"
+                  : "What did management say about PBDIT margins?",
+                "What risks did management discuss?",
+              ].map((q) => (
+                <button key={q} className="suggest" onClick={() => send(q)}>
+                  {q}
+                  <ChevronRight size={18} />
+                </button>
+              ))}
+            </>
+          )}
+          {messages.map((m, i) => (
+            <div key={i} className={"message " + (m.mine ? "mine" : "")}>
+              <span>{m.mine ? <UserRound /> : <Sparkles />}</span>
+              <div>
+                {m.text}
+                {m.sources?.map((s, j) => (
+                  <details key={j}>
+                    <summary>
+                      <FileText size={14} />
+                      {s.quarter.split("_")[1]} call, p.{s.page_start}
+                      {s.page_end !== s.page_start ? "–" + s.page_end : ""}
+                    </summary>
+                    <b>{s.speaker}</b>
+                    <p>{s.text}</p>
+                  </details>
+                ))}
+              </div>
+            </div>
+          ))}
+          {loading && (
+            <p role="status">
+              {slow ? "Still checking the transcript…" : "Reading the call…"}
+            </p>
+          )}
+        </div>
+        <form
+          onSubmit={(e) => {
+            e.preventDefault();
+            send(input);
+          }}
+        >
+          <input
+            ref={question}
+            aria-label="Ask Iris"
+            placeholder="Ask Iris about this call…"
+            maxLength={600}
+            value={input}
+            onChange={(e) => edit(e.target.value)}
+          />
+          <button
+            aria-label="Send question"
+            disabled={loading || !input.trim()}
+          >
+            <Send size={21} />
+          </button>
+        </form>
+      </section>
+    </>
   );
 }
 function Evaluation() {

@@ -40,6 +40,11 @@ button:hover:not(:disabled) {
   transform: translateY(-1px);
 }
 .shell {
+  --ease: cubic-bezier(0.2, 0.78, 0.22, 1);
+  --iris-width: max(
+    320px,
+    calc((min(100vw - var(--rail), 1700px) - 3 * var(--gap)) / 2.9)
+  );
   --rail: clamp(190px, 16vw, 256px);
   --gap: clamp(16px, 1.55vw, 26px);
 }
@@ -190,11 +195,50 @@ label svg:last-child {
   right: 14px;
   color: #102650;
 }
-.dashboard {
-  display: grid;
-  grid-template-columns: minmax(0, 1.9fr) minmax(320px, 1fr);
-  gap: var(--gap);
-  align-items: start;
+.tracker-header,
+.call-title {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: clamp(18px, 2vw, 32px);
+  flex-wrap: wrap;
+}
+.call-title p {
+  margin: 0;
+  padding-left: clamp(18px, 2vw, 32px);
+  border-left: 1px solid #bdcee6;
+  color: #33496d;
+}
+.tracker-header,
+.dashboard main {
+  transition: padding-right 0.46s var(--ease);
+}
+.dashboard main {
+  padding-bottom: 72px;
+}
+.dashboard article,
+.call-title p,
+.message {
+  animation: appear 0.32s var(--ease) both;
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@media (min-width: 851px) {
+  .dashboard main {
+    padding-right: calc(132px + var(--gap));
+  }
+  .workspace:has(.iris-launch[aria-expanded="true"])
+    :is(.tracker-header, .dashboard main) {
+    padding-right: calc(var(--iris-width) + var(--gap));
+  }
 }
 .panel {
   border: 1px solid #fff;
@@ -419,15 +463,71 @@ article small {
 article small {
   margin-bottom: 0;
 }
+.iris-launch,
+.chat {
+  position: fixed;
+  z-index: 5;
+  right: var(--gap);
+  bottom: var(--gap);
+}
+.iris-launch {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 15px 22px;
+  border-radius: 999px;
+  font-size: 16px;
+  font-weight: 800;
+  color: white;
+  background: linear-gradient(135deg, #1688eb, #06489e 80%);
+  box-shadow:
+    0 9px 26px #0a4c9c44,
+    inset 0 1px 1px #ffffff70;
+  transition:
+    opacity 0.2s ease 0.18s,
+    transform 0.32s var(--ease),
+    box-shadow 0.3s;
+}
+.iris-launch[aria-expanded="true"] {
+  opacity: 0;
+  transform: scale(0.9);
+  pointer-events: none;
+  transition-delay: 0s;
+}
+.iris-launch:hover {
+  box-shadow: 0 12px 32px #0a4c9c55;
+}
+.minimize {
+  margin-left: auto;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #ffffff24;
+}
+.minimize:hover {
+  background: #ffffff45;
+}
 .chat {
   display: flex;
   flex-direction: column;
-  position: sticky;
-  top: 18px;
-  height: clamp(560px, calc(100dvh - 151px), 900px);
+  width: var(--iris-width);
+  max-width: calc(100% - 2 * var(--gap));
+  height: calc(100dvh - 2 * var(--gap));
+  transition:
+    transform 0.46s var(--ease),
+    opacity 0.23s ease;
+  box-shadow: 0 12px 45px #163b7230;
   overflow: hidden;
   background: linear-gradient(#fff, #f4f8ff);
   border-radius: 26px;
+}
+.chat[aria-hidden="true"] {
+  transform: translateY(calc(100% + var(--gap)));
+  opacity: 0;
+  pointer-events: none;
 }
 .sky {
   isolation: isolate;
@@ -622,8 +722,11 @@ form button:disabled {
     width: 40px;
     height: 40px;
   }
-  .dashboard {
-    grid-template-columns: minmax(0, 1.8fr) minmax(300px, 1fr);
+  .shell {
+    --iris-width: max(
+      300px,
+      calc((100vw - var(--rail) - 3 * var(--gap)) / 2.8)
+    );
   }
 }
 @media (max-width: 1100px) {
@@ -657,23 +760,24 @@ form button:disabled {
   .workspace {
     margin: 0;
   }
-  .chat {
-    height: calc(100dvh - 45px);
-    max-height: 750px;
+  .shell {
+    --rail: 0px;
   }
   .stat {
     min-height: 94px;
   }
 }
 @media (max-width: 850px) {
-  .dashboard,
+  .iris-launch {
+    padding: 11px 15px;
+    font-size: 14px;
+    gap: 6px;
+  }
   .evaluation {
     grid-template-columns: 1fr;
   }
-  .chat {
-    position: relative;
-    top: 0;
-    height: 630px;
+  .shell {
+    --iris-width: 390px;
   }
   .stat {
     padding: 15px;
@@ -687,6 +791,29 @@ form button:disabled {
   }
 }
 @media (max-width: 620px) {
+  .call-title {
+    gap: 5px;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .call-title p {
+    border: 0;
+    padding: 0;
+  }
+  .sky {
+    padding: 16px 16px 36px;
+    gap: 10px;
+  }
+  .sky h2 {
+    font-size: 28px;
+  }
+  .sky small {
+    font-size: 10px;
+  }
+  .star {
+    width: 44px;
+    height: 44px;
+  }
   aside {
     padding: 13px 15px;
     flex-wrap: wrap;
@@ -756,5 +883,13 @@ form button:disabled {
   }
   .intro {
     font-size: 14px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
   }
 }
